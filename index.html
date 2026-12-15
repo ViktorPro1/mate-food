@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Mate Food — замовлення їжі онлайн</title>
+<meta name="claude:search" content="Лендінг і робоче демо Mate Food, вебсервісу замовлення їжі. Вісім страв за категоріями, пошук за назвою, кошик зі зміною кількості та оформлення замовлення з контактними даними. Яскравий зелено-жовтий стиль.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f7a4c">
+<meta name="description" content="Mate Food — замовляйте піцу, бургери, салати та суші онлайн. Фіксовані ціни в USD, кошик зберігається після перезавантаження.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mate Food">
+<meta property="og:title" content="Mate Food — замовлення їжі онлайн">
+<meta property="og:description" content="Оберіть страву, наповніть кошик, оформіть замовлення. Піца, бургери, салати та суші.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:url" content="https://YOUR-DOMAIN.vercel.app/">
+<meta property="og:image" content="https://YOUR-DOMAIN.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.vercel.app/og.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f4f7f1;--surface:#fff;--ink:#10281d;--muted:#5a6b61;--brand:#1f7a4c;--brand-ink:#fff;--accent:#ffd152;--line:#d9e2d8;--err:#c4301f;--ok:#1f7a4c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a14;--surface:#16271e;--ink:#eaf3ec;--muted:#9bb0a3;--brand:#4cc182;--brand-ink:#08150e;--line:#27402f;--err:#ff7a68;--ok:#4cc182;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a14;--surface:#16271e;--ink:#eaf3ec;--muted:#9bb0a3;--brand:#4cc182;--brand-ink:#08150e;--line:#27402f;--err:#ff7a68;--ok:#4cc182;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font:800 22px "Bricolage Grotesque",sans-serif;color:var(--ink);text-decoration:none}
+.logo b{color:var(--brand)}
+nav{display:flex;gap:18px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-weight:500}
+.cartbtn{position:relative;background:var(--brand);color:var(--brand-ink);border:0;border-radius:999px;padding:8px 16px;font-weight:700}
+#count{display:inline-block;min-width:20px;margin-left:6px;background:var(--accent);color:#10281d;border-radius:99px;padding:0 6px;font-size:13px;text-align:center}
+.hero{padding:64px 0 48px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+h1{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.03em}
+.hero p{font-size:19px;color:var(--muted);max-width:46ch;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);border:0;border-radius:12px;padding:12px 22px;font-weight:700;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:8px}
+.stack{background:var(--accent);color:#10281d;border-radius:28px;padding:28px;transform:rotate(2deg)}
+.stack h3{font-size:26px;margin-bottom:14px}
+.stack li{list-style:none;padding:9px 0;border-top:1.5px dashed rgba(16,40,29,.35);display:flex;justify-content:space-between;font-weight:500}
+.stack ul{margin:0;padding:0}
+section{padding:44px 0}
+h2{font-size:clamp(30px,4.5vw,44px);letter-spacing:-.02em;margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card .em{font-size:44px;line-height:1}
+.card h3{font-size:20px}
+.cat{color:var(--muted);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font-weight:700;font-size:18px}
+.add{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:8px 12px;font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:transparent;border:1.5px solid var(--line);border-radius:99px;padding:7px 16px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{position:relative;flex:1;min-width:200px}
+.search input{width:100%;padding:11px 38px 11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface)}
+.search button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:22px;color:var(--muted);padding:2px 8px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:18px;grid-column:1/-1}
+.cartgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.item{display:grid;grid-template-columns:1fr auto auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-of-type{border-bottom:0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button,.rm{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--line);background:transparent;font-weight:700}
+.qty button:disabled{opacity:.35;cursor:not-allowed}
+.total{display:flex;justify-content:space-between;font:700 22px "Bricolage Grotesque",sans-serif;border-top:2px solid var(--ink);padding-top:14px;margin-top:8px}
+label{display:block;font-weight:500;margin:12px 0 4px}
+.panel input[type=text],.panel input[type=email],.panel input[type=tel]{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.panel input[aria-invalid="true"]{border-color:var(--err)}
+.err{color:var(--err);font-size:14px;min-height:18px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:14px 0;font-weight:400}
+.chk input{margin-top:5px}
+.panel .btn{width:100%;margin-top:6px}
+.done{text-align:center;padding:30px 10px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--ok);color:var(--brand-ink);font-size:34px;display:grid;place-items:center;margin:0 auto 14px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.2s;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:30px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero .wrap,.cartgrid{grid-template-columns:1fr}.stack{transform:none}nav a{display:none}.item{grid-template-columns:1fr auto;}}
+@media(max-width:560px){body{font-size:15px}.wrap{padding:0 14px}.hero{padding:32px 0 20px}.hero p{font-size:17px;margin:14px 0 20px}.hero .btn{display:block;text-align:center;margin:0 0 10px}.hero .btn.alt{margin-left:0}section{padding:28px 0}.sub{margin-bottom:16px}.stack{padding:20px;border-radius:20px}.stack h3{font-size:22px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:12px;border-radius:14px}.card .em{font-size:34px}.card h3{font-size:16px}.row{flex-direction:column;align-items:stretch;gap:8px}.add{width:100%;padding:11px 8px}.tools{flex-direction:column;align-items:stretch;gap:10px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -14px;padding:0 14px 4px}.chip{white-space:nowrap;padding:9px 16px}.search{min-width:0}#goCart{text-align:center}.panel{padding:14px;border-radius:14px}.item{grid-template-columns:1fr auto;row-gap:8px}.item>b{grid-column:1;justify-self:start}.rm{grid-column:2;grid-row:2;width:40px;height:40px}.qty button{width:40px;height:40px}.total{font-size:20px}.cartbtn{padding:9px 14px}#toast{width:calc(100% - 28px);text-align:center}}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top" id="logo">Mate<b>Food</b></a>
+<nav><a href="#popular">Популярне</a><a href="#menu">Меню</a>
+<button class="cartbtn" id="cartIcon" aria-label="Відкрити кошик">Кошик<span id="count">0</span></button></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Оберіть страву. Наповніть кошик. Готово.</h1>
+<p>Mate Food — простий спосіб замовити піцу, бургери, салати та суші. Ціни фіксовані в USD, а кошик зберігається після перезавантаження сторінки.</p>
+<a class="btn" href="#menu">Переглянути меню</a><a class="btn alt" href="#cart">Перейти до кошика</a>
+</div>
+<div class="stack" aria-label="Категорії меню">
+<h3>Чотири категорії</h3>
+<ul><li><span>Піца</span><span>2 страви</span></li><li><span>Бургери</span><span>2 страви</span></li><li><span>Салати</span><span>2 страви</span></li><li><span>Суші</span><span>2 страви</span></li></ul>
+</div>
+</div></div>
+
+<section id="popular"><div class="wrap">
+<h2>Популярне зараз</h2><p class="sub">Чотири улюблені страви — додайте одним натисканням.</p>
+<div class="grid" id="popGrid"></div>
+</div></section>
+
+<section id="menu"><div class="wrap">
+<h2>Меню</h2><p class="sub">Вісім страв. Оберіть категорію або шукайте за назвою.</p>
+<div class="tools">
+<div class="chips" id="chips"></div>
+<div class="search"><input id="q" type="search" placeholder="Пошук страв" aria-label="Пошук страв" autocomplete="off"><button id="clr" aria-label="Очистити пошук" hidden>×</button></div>
+<a class="btn" href="#cart" id="goCart">Перейти до кошика</a>
+</div>
+<div class="grid" id="menuGrid"></div>
+</div></section>
+
+<section id="cart"><div class="wrap">
+<h2>Ваш кошик</h2><p class="sub">Змініть кількість, а потім вкажіть контактні дані.</p>
+<div id="cartBody"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Mate Food — навчальний продукт. Листи з підтвердженням замовлення фактично не надсилаються.</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var DISHES=[
+{id:1,n:"Margherita",c:"Pizza",p:9.5,e:"🍕",pop:1},
+{id:2,n:"Pepperoni",c:"Pizza",p:11,e:"🍕"},
+{id:3,n:"Classic Beef Burger",c:"Burgers",p:10,e:"🍔"},
+{id:4,n:"Chicken Halloumi Burger",c:"Burgers",p:11.5,e:"🍔",pop:1},
+{id:5,n:"Caesar Salad",c:"Salads",p:8.5,e:"🥗",pop:1},
+{id:6,n:"Greek Salad",c:"Salads",p:8,e:"🥗"},
+{id:7,n:"Salmon Roll",c:"Sushi",p:12,e:"🍣",pop:1},
+{id:8,n:"Philadelphia Roll",c:"Sushi",p:13,e:"🍣"}];
+var LBL={All:"Усі",Pizza:"Піца",Burgers:"Бургери",Salads:"Салати",Sushi:"Суші"},CATS=["All","Pizza","Burgers","Salads","Sushi"],cat="All",q="",cart={},done=null,tt;
+try{cart=JSON.parse(localStorage.getItem("mf-cart")||"{}")||{}}catch(e){cart={}}
+function $(i){return document.getElementById(i)}
+function usd(n){return "$"+n.toFixed(2)}
+function save(){try{localStorage.setItem("mf-cart",JSON.stringify(cart))}catch(e){}}
+function toast(t){var el=$("toast");el.textContent=t;el.className="on";clearTimeout(tt);tt=setTimeout(function(){el.className=""},1800)}
+function card(d){return '<article class="card"><div class="em" aria-hidden="true">'+d.e+'</div><h3>'+d.n+'</h3><div class="cat">'+LBL[d.c]+'</div><div class="row"><span class="price">'+usd(d.p)+'</span><button class="add" data-add="'+d.id+'">Додати в кошик</button></div></article>'}
+function pop(){$("popGrid").innerHTML=DISHES.filter(function(d){return d.pop}).map(card).join("")}
+function chips(){$("chips").innerHTML=CATS.map(function(c){return '<button class="chip" aria-pressed="'+(c===cat)+'" data-cat="'+c+'">'+LBL[c]+'</button>'}).join("")}
+function menu(){
+var l=DISHES.filter(function(d){return (cat==="All"||d.c===cat)&&d.n.toLowerCase().indexOf(q.trim().toLowerCase())>-1});
+$("menuGrid").innerHTML=l.length?l.map(card).join(""):'<div class="empty">Страв не знайдено.</div>';
+$("clr").hidden=!q}
+function count(){var n=0;for(var k in cart)n+=cart[k];$("count").textContent=n;return n}
+function field(id,label,type,ph){return '<label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" placeholder="'+(ph||"")+'" aria-describedby="'+id+'E"><div class="err" id="'+id+'E"></div>'}
+function renderCart(){
+count();
+var b=$("cartBody");
+if(done){b.innerHTML='<div class="panel done"><div class="tick" aria-hidden="true">✓</div><h3>Ваше замовлення оформлено</h3><p>Номер замовлення: <b>#'+done+'</b></p><p>Надсилаємо посилання на оплату на ваш Email.</p><a class="btn" href="#menu" id="cont">Продовжити покупки</a></div>';return}
+var ids=Object.keys(cart);
+if(!ids.length){b.innerHTML='<div class="panel done"><h3>Кошик порожній</h3><p>Додайте страву з меню, щоб почати замовлення.</p><a class="btn" href="#menu">Продовжити покупки</a></div>';return}
+var tot=0,rows=ids.map(function(id){var d=DISHES[id-1],n=cart[id],s=d.p*n;tot+=s;
+return '<div class="item"><div><b>'+d.n+'</b><div class="cat">'+usd(d.p)+' за одиницю</div></div><div class="qty"><button data-dec="'+id+'" aria-label="Зменшити"'+(n<2?' disabled':'')+'>−</button><span>'+n+'</span><button data-inc="'+id+'" aria-label="Збільшити">+</button></div><b>'+usd(s)+'</b><button class="rm" data-rm="'+id+'" aria-label="Видалити '+d.n+'">×</button></div>'}).join("");
+var keep=["nm","em","ph"].map(function(i){var e=$(i);return e?e.value:""});
+b.innerHTML='<div class="cartgrid"><div class="panel">'+rows+'<div class="total"><span>Разом</span><span>'+usd(tot)+'</span></div></div>'+
+'<div class="panel"><h3>Платіжні дані</h3>'+field("nm","Ім’я","text")+field("em","Email","email","name@example.com")+field("ph","Номер телефону","tel","+380 (50) 123-45-67")+
+'<label class="chk"><input type="checkbox" id="promo"> Надсилати мені новини та промоакції (необов’язково)</label><button class="btn" id="place">Оформити замовлення</button></div></div>';
+["nm","em","ph"].forEach(function(i,k){$(i).value=keep[k]})}
+function validPhone(v){return v.length>0&&v[0]!==" "&&/^\+?[\d()\- ]+$/.test(v)&&v.replace(/\D/g,"").length===10}
+function place(){
+var n=$("nm").value.trim(),e=$("em").value.trim(),p=$("ph").value,ok=true;
+function set(id,bad,msg){$(id).setAttribute("aria-invalid",bad);$(id+"E").textContent=bad?msg:"";if(bad)ok=false}
+set("nm",!n,"Введіть ім’я.");
+set("em",!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e),"Введіть email у форматі name@example.com.");
+set("ph",!p.trim()?true:!validPhone(p),!p.trim()?"Введіть номер телефону.":"Потрібно 10 цифр. Можна додати +, дужки, дефіси або пробіли всередині номера.");
+if(!ok)return;
+done=Math.floor(100000+Math.random()*900000);cart={};save();renderCart();$("cartBody").scrollIntoView()}
+document.addEventListener("click",function(ev){
+var t=ev.target.closest("button,a");if(!t)return;
+var d=t.dataset;
+if(d.add){cart[d.add]=(cart[d.add]||0)+1;save();done=null;renderCart();toast(DISHES[d.add-1].n+" додано до кошика")}
+else if(d.cat){cat=d.cat;chips();menu()}
+else if(d.inc){cart[d.inc]++;save();renderCart()}
+else if(d.dec){if(cart[d.dec]>1){cart[d.dec]--;save();renderCart()}}
+else if(d.rm){delete cart[d.rm];save();renderCart()}
+else if(t.id==="place")place();
+else if(t.id==="clr"){q="";$("q").value="";menu();$("q").focus()}
+else if(t.id==="cartIcon")$("cart").scrollIntoView();
+else if(t.id==="cont"){done=null;renderCart()}
+});
+$("q").addEventListener("input",function(e){q=e.target.value;menu()});
+pop();chips();menu();renderCart();
+</script>
+</body>
+</html>
